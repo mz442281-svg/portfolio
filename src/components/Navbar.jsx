@@ -82,8 +82,11 @@ const Navbar = () => {
                         <a
                             href="#Home"
                             onClick={(e) => scrollToSection(e, "#Home")}
-                            className="text-xl font-bold bg-gradient-to-r from-[#a855f7] to-[#6366f1] bg-clip-text text-transparent"
-                        >{S.name}</a>
+                            className="flex items-center gap-3 text-xl font-bold"
+                        >
+                            {S.photo && <img src={S.photo} alt="" className="w-10 h-10 rounded-full object-cover border border-white/20" />}
+                            <span className="bg-gradient-to-r from-[#a855f7] to-[#6366f1] bg-clip-text text-transparent">{S.name}</span>
+                        </a>
                     </div>
         
                     {/* Desktop Navigation */}
