@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import React, { useState, lazy, Suspense } from "react";
+import React, { useState, useEffect, lazy, Suspense } from "react";
+import { loadSettings } from "./settings";
 import { HelmetProvider } from "react-helmet-async";
 import "../index.css";
 import Navbar from "./components/Navbar";
@@ -58,6 +59,27 @@ const ProjectPageLayout = () => (
 
 function App() {
   const [showWelcome, setShowWelcome] = useState(true);
+  const [settingsLoaded, setSettingsLoaded] = useState(false);
+
+  useEffect(() => {
+    loadSettings()
+      .then(() => setSettingsLoaded(true))
+      .catch((error) => {
+        console.error("Settings loading failed:", error);
+        setSettingsLoaded(true);
+      });
+  }, []);
+
+  if (!settingsLoaded) {
+    return (
+      <div className="min-h-screen bg-[#030014] flex items-center justify-center">
+        <div className="text-white animate-pulse">
+          Loading Portfolio...
+        </div>
+      </div>
+    );
+  }
+
 
   return (
     
