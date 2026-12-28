@@ -1,3 +1,4 @@
+import { S } from "../settings";
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
@@ -7,8 +8,7 @@ const Footer = () => {
         <hr className="my-3 border-gray-400 opacity-15 sm:mx-auto lg:my-6 text-center" />
         <span className="block text-sm pb-4 text-gray-500 text-center dark:text-gray-400">
           © {currentYear}{" "}
-          <a href="https://github.com/EkiZR/Portofolio_V5" className="hover:underline">Design by Eki Zulfar Rachman</a>
-          . All Rights Reserved.
+          {S.name}. All Rights Reserved.
         </span>
       </center>
     </footer>

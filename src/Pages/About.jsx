@@ -243,6 +243,7 @@ const AboutPage = () => {
                   </p>
 
                {/* Quote Section */}
+      {S.quote && (
       <div 
         className="relative bg-gradient-to-br from-[#6366f1]/5 via-transparent to-[#a855f7]/5 border border-gradient-to-r border-[#6366f1]/30 rounded-2xl p-4 my-6 backdrop-blur-md shadow-2xl overflow-hidden"
         data-aos="fade-up"
@@ -263,8 +264,10 @@ const AboutPage = () => {
           {S.quote}
         </blockquote>
       </div>
+      )}
 
             <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4 lg:gap-4 lg:px-0 w-full">
+              {S.cv && (
               <a href={S.cv || undefined} className="w-full lg:w-auto">
               <button 
                 data-aos="fade-up"
@@ -274,6 +277,7 @@ const AboutPage = () => {
                 <FileText className="w-4 h-4 sm:w-5 sm:h-5" /> Download CV
               </button>
               </a>
+              )}
               <a href="#Portofolio" className="w-full lg:w-auto">
               <button 
                 data-aos="fade-up"

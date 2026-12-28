@@ -1,6 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import React, { useState, useEffect, lazy, Suspense } from "react";
-import { loadSettings } from "./settings";
+import React, { useState, lazy, Suspense } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import "../index.css";
 import Navbar from "./components/Navbar";
@@ -15,7 +14,6 @@ import Dashboard from "./Pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 const Portofolio = lazy(() => import("./Pages/Portofolio"));
-const ContactPage = lazy(() => import("./Pages/Contact"));
 const ProjectDetails = lazy(() => import("./components/ProjectDetail"));
 const WelcomeScreen = lazy(() => import("./Pages/WelcomeScreen"));
 const NotFoundPage = lazy(() => import("./Pages/404"));
@@ -39,7 +37,6 @@ const LandingPage = ({ showWelcome, setShowWelcome }) => {
           <About />
           <Suspense fallback={<div className="h-20" />}>
             <Portofolio />
-            <ContactPage />
           </Suspense>
           <Footer />
         </>
@@ -59,30 +56,8 @@ const ProjectPageLayout = () => (
 
 function App() {
   const [showWelcome, setShowWelcome] = useState(true);
-  const [settingsLoaded, setSettingsLoaded] = useState(false);
-
-  useEffect(() => {
-    loadSettings()
-      .then(() => setSettingsLoaded(true))
-      .catch((error) => {
-        console.error("Settings loading failed:", error);
-        setSettingsLoaded(true);
-      });
-  }, []);
-
-  if (!settingsLoaded) {
-    return (
-      <div className="min-h-screen bg-[#030014] flex items-center justify-center">
-        <div className="text-white animate-pulse">
-          Loading Portfolio...
-        </div>
-      </div>
-    );
-  }
-
 
   return (
-    
     <HelmetProvider>
       <div className="pointer-events-none">
   <AnimatedBackground />

@@ -4,14 +4,12 @@ import { Routes, Route, Link, Navigate, useLocation, useNavigate } from 'react-r
 import { supabase } from '../supabase'
 import Projects from './dashboard/Projects'
 import Certificates from './dashboard/Certificates'
-import Comments from './dashboard/Comments'
 import { FolderGit2, Award, MessageSquare, LogOut, LayoutDashboard, Menu } from 'lucide-react'
 
 const NAV_ITEMS = [
   { to: 'projects', label: 'Projects', icon: FolderGit2 },
   { to: 'certificates', label: 'Certificates', icon: Award },
   { to: 'settings', label: 'My info', icon: MessageSquare },
-  { to: 'comments', label: 'Comments', icon: MessageSquare },
 ]
 
 export default function Dashboard() {
@@ -129,7 +127,6 @@ export default function Dashboard() {
             <Route path="projects" element={<Projects />} />
             <Route path="settings" element={<Settings />} />
             <Route path="certificates" element={<Certificates />} />
-            <Route path="comments" element={<Comments />} />
           </Routes>
         </main>
       </div>
