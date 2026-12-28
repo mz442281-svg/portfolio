@@ -181,12 +181,6 @@ const Home = () => {
                     <CTAButton href="#Portofolio" text="Projects" icon={ExternalLink} />
                   </div>
 
-                  {/* Social Links */}
-                  <div className="flex gap-4 justify-start" data-aos="fade-up" data-aos-delay="1600">
-                    {SOCIAL_LINKS.map((social, index) => (
-                      <SocialLink key={index} {...social} />
-                    ))}
-                  </div>
                 </div>
               </div>
 
