@@ -10,3 +10,17 @@ body {
   margin: 0;
   min-width: 320px;
 }
+html,
+body,
+#root {
+  min-height: 100%;
+  background: #08051c !important;
+}
+
+body {
+  color: #f5f3ff;
+}
+
+section {
+  background-color: transparent !important;
+}
